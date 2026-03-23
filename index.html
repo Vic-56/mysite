@@ -1,0 +1,364 @@
+ <!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скупка золота — оценка и покупка без заявки</title>
+  <meta name="description" content="Скупка золота: быстро оценим изделия, честный расчет и удобный выкуп. Без заявки — просто приходите в пункт приема." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121b31;
+      --text:#e9eefc;
+      --muted:#aeb8da;
+      --accent:#f6c453;
+      --accent2:#4dd6a3;
+      --border:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(246,196,83,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(77,214,163,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 16px}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.72);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo .mark{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(246,196,83,.95), rgba(246,196,83,.2));
+      border:1px solid rgba(246,196,83,.35);
+      display:grid; place-items:center;
+      font-size:18px;
+    }
+    .nav-links{
+      display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .nav-links a:hover{color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:14px;
+      background: rgba(246,196,83,.12);
+      border:1px solid rgba(246,196,83,.35);
+      color:var(--text);
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .hero{
+      padding:56px 0 28px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.1fr .9fr;
+      gap:22px; align-items:stretch;
+    }
+    @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+    .hero h1{
+      margin:0 0 10px;
+      font-size:clamp(28px, 4vw, 46px);
+      line-height:1.1;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      margin:0 0 18px;
+      max-width:58ch;
+    }
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0}
+    .badge{
+      padding:10px 12px; border-radius:14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      color:var(--muted); font-weight:700;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+    }
+    .hero-aside .row{
+      display:flex; gap:12px; align-items:flex-start;
+      margin:10px 0;
+      padding:10px 0;
+      border-top:1px dashed rgba(255,255,255,.10);
+    }
+    .hero-aside .row:first-child{border-top:none; padding-top:0}
+    .icon{
+      width:34px; height:34px; border-radius:12px;
+      background: rgba(246,196,83,.14);
+      border:1px solid rgba(246,196,83,.35);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      font-size:16px;
+    }
+    .row b{display:block; margin-bottom:3px}
+    section{padding:28px 0}
+    .section-title{
+      margin:0 0 14px;
+      font-size:22px;
+    }
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+    .feature{
+      padding:16px;
+      border-radius:18px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+    }
+    .
+       feature h3{margin:0 0 8px; font-size:16px}
+    .feature p{margin:0; color:var(--muted)}
+    .steps{counter-reset:step}
+    .step{
+      position:relative;
+      padding:16px;
+      border-radius:18px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+    }
+    .step::before{
+      counter-increment:step;
+      content: counter(step);
+      position:absolute; top:14px; right:14px;
+      width:34px; height:34px; border-radius:14px;
+      background: rgba(77,214,163,.12);
+      border:1px solid rgba(77,214,163,.35);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:var(--accent2);
+    }
+    .step h3{margin:0 0 8px; font-size:16px}
+    .step p{margin:0; color:var(--muted)}
+    .contact{
+      display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    }
+    @media (max-width:900px){.contact{grid-template-columns:1fr}}
+    .list{
+      margin:0; padding-left:18px; color:var(--muted)
+    }
+    footer{
+      border-top:1px solid var(--border);
+      padding:22px 0;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .foot-grid{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+    .small a{color:var(--text); border-bottom:1px dashed rgba(255,255,255,.35)}
+    .btn-link{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 14px; border-radius:14px;
+      background: rgba(77,214,163,.12);
+      border:1px solid rgba(77,214,163,.35);
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .btn-link:hover{filter:brightness(1.05)}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="logo">
+        <div class="mark">Au</div>
+        <div>
+          <div>Скупка золота</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:700;">Оценка на месте</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Что принимаем</a>
+        <a href="#how">Как проходит</a>
+        <a href="#prices">Как считаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <!-- Без заявки: даём звонок/адрес -->
+      <a class="cta" href="#contacts" aria-label="Перейти к контактам">
+        📍 Приезжайте / звоните
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Скупаем золото быстро и честно.</h1>
+          <p class="sub">
+            Приходите с украшениями, ломом или монетами — мы оценим состав и предложим выкуп по прозрачному расчету.
+            <b>Без заявок на сайте.</b>
+          </p>
+
+          <div class="badges" role="list" aria-label="Преимущества">
+            <div class="badge" role="listitem">Проверка пробы</div>
+            <div class="badge" role="listitem">Оценка на месте</div>
+            <div class="badge" role="listitem">Выгодные условия</div>
+            <div class="badge" role="listitem">Удобный график</div>
+          </div>
+        </div>
+
+        <aside class="card hero-aside" aria-label="Быстрая информация">
+          <div class="row">
+            <div class="icon">📌</div>
+            <div>
+              <b>Адрес приема</b>
+              <div style="color:var(--muted); font-weight:700;"> г.Гусь-Хрустальный</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">⏰</div>
+            <div>
+              <b>График</b>
+              <div style="color:var(--muted); font-weight:700;">Ежедневно 10:00–19:00</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">☎️</div>
+            <div>
+              <b>Телефон</b>
+              <div style="color:var(--muted); font-weight:700;">
+                <a href="tel:+79990000000" style="color:var(--text)">+7 (901) 888-52-96</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn-link" href="#contacts">Посмотреть контакты →</a>
+          </div>
+        </aside>
+      </div>
+     </section>
+
+    <section id="services">
+      <h2 class="section-title">Что принимаем</h2>
+      <div class="grid3">
+        <div class="feature">
+          <h3>Украшения из золота</h3>
+          <p>Кольца, цепочки, серьги, браслеты — целые и требующие ремонта.</p>
+        </div>
+        <div class="feature">
+          <h3>Лом и безымянные изделия</h3>
+          <p>Изделия с неизвестной историей — проверим состав и оценим.</p>
+        </div>
+        <div class="feature">
+          <h3>Слитки и инвестиционные формы</h3>
+          <p>Примем по актуальной оценке в зависимости от пробы и состояния.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="section-title">Как проходит выкуп</h2>
+      <div class="grid3 steps">
+        <div class="step">
+          <h3>1. Приносите изделие</h3>
+          <p>Без заполнения анкет и заявок. Просто приходите в пункт приема.</p>
+        </div>
+        <div class="step">
+          <h3>2. Оценка на месте</h3>
+          <p>Определяем пробу/состав и учитываем особенности изделия.</p>
+        </div>
+        <div class="step">
+          <h3>3. Получаете расчет</h3>
+          <p>Согласовываем цену и производим оплату при вашем решении.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <h2 class="section-title">Как мы считаем цену</h2>
+      <div class="card">
+        <ul class="list">
+          <li><b>Определяем пробу</b> (или состав) и учитываем реальный материал.</li>
+          <li><b>Учитываем вес</b> и состояние изделия.</li>
+          <li><b>Применяем текущую оценку</b> и делаем понятный расчет.</li>
+        </ul>
+        <p style="margin:14px 0 0; color:var(--muted); font-weight:700;">
+          Итоговая сумма зависит от пробы, массы и состояния. Точную цену назовем после проверки на месте.
+        </p>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <h2 class="section-title">Контакты</h2>
+      <div class="contact">
+        <div class="card">
+          <h3 style="margin-top:0;">Пункт приема</h3>
+          <p style="color:var(--muted); font-weight:700;">
+            г.Гусь-Хрустальный
+          </p>
+          <p style="color:var(--muted); font-weight:700; margin-bottom:10px;">
+            График: ежедневно 10:00–19:00
+          </p>
+          <p style="color:var(--muted); margin:0;">
+            Для удобства напишите/позвоните перед визитом.
+            <br/>Сайт без заявок — вы можете просто прийти.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Связаться</h3>
+          <ul class="list">
+            <li>
+              Телефон:
+              <a href="tel:+79018885296" style="color:var(--text); font-weight:900">+7 (901) 888-52-96</a>
+            </li>
+            <li>
+              WhatsApp/Telegram:
+              <a href="#" style="color:var(--text); font-weight:900">+7 (901) 888-52-96</a>
+            </li>
+          
+             
+          <div style="margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,.12);">
+            <a class="btn-link" href="tel:+79990000000">Звонок сейчас →</a>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>© <span id="year"></span> Скупка золота. Все права защищены.</div>
+      <div class="small">
+        <a href="#contacts">Контакты</a> · <a href="#services">Что принимаем</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
